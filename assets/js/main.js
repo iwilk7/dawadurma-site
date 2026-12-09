@@ -185,13 +185,50 @@ function projectCover(p, wide=false){
     ${scene(p.id)}${tag}
     <div class="txt"><div class="ttl">${p.title}</div><div class="sub">${p.status==='done'?p.line:(p.cat+' · '+p.line)}</div></div></div>`;
 }
+/* قالب الأخبار: بوستر ثابت — العنصر الأبرز في الوسط بخط كبير، ورسمة خفيفة خلفه */
+const NEWS_LOOK = {
+  stat:       { color:'c-green',  scene:null,         tag:'إنجاز' },
+  national:   { color:'c-saudi',  scene:'post',       tag:'مناسبة وطنية' },
+  founding:   { color:'c-earth',  scene:'founding',   tag:'مناسبة وطنية' },
+  ramadan:    { color:'c-deep',   scene:'iftar',      tag:'رمضان' },
+  quran:      { color:'c-green',  scene:'duat',       tag:'خبر' },
+  congrats:   { color:'c-navy',   scene:'thanks',     tag:'تهنئة' },
+  thanks:     { color:'c-gold',   scene:'thanks',     tag:'شكر وعرفان' },
+  election:   { color:'c-navy',   scene:'election',   tag:'الحوكمة' },
+  condolence: { color:'c-grey',   scene:'condolence', tag:'تعزية' },
+  heritage:   { color:'c-earth',  scene:'founding',   tag:'مشاركة' },
+  news:       { color:'c-navy',   scene:'news',       tag:'خبر' }
+};
+const NEWS_STYLE = {
+  3631:{k:'stat', big:'96.2%', small:'نتيجة تقييم الحوكمة لعام 2025م', pct:96.2},
+  3547:{k:'national', big:'اليوم الوطني', small:'السعودي'},
+  3546:{k:'national', big:'96', small:'اليوم الوطني السعودي'},
+  2958:{k:'national', big:'95', small:'اليوم الوطني السعودي'},
+  3155:{k:'national', big:'اللهم احفظ المملكة', small:'قيادةً وشعباً'},
+  2556:{k:'founding', big:'يوم التأسيس', small:'1727م · يوم بدينا'},
+  3548:{k:'congrats', big:'تهنئة', small:'اعتماد تشكيل مجلس الإدارة'},
+  3160:{k:'ramadan', big:'رمضان مبارك', small:'أعاده الله علينا وعليكم بالخير'},
+  3159:{k:'ramadan', big:'مسابقة رمضان', small:'الدعوية'},
+  3161:{k:'quran', big:'توزيع المصاحف', small:'في شهر الخير، شهر القرآن'},
+  3194:{k:'election', big:'انتخابات مجلس الإدارة', small:'الدورة الثانية'},
+  2961:{k:'condolence', big:'إنا لله وإنا إليه راجعون', small:'تعزية في وفاة سماحة المفتي العام'},
+  2712:{k:'thanks', big:'شكر وعرفان', small:'مؤسسة سليمان بن عبدالعزيز الراجحي الخيرية'},
+  2711:{k:'thanks', big:'شكر وعرفان', small:'مؤسسة سليمان بن عبدالعزيز الراجحي الخيرية'},
+  3158:{k:'heritage', big:'بأيدٍ أمينة', small:'نحفظ تاريخنا ونبني مستقبلنا'}
+};
 function newsCover(n, wide=false){
-  const linked = PROJECTS.find(p => p.news == n.id);
-  const kind = n.type==='post' ? ['مشاركة','c-teal','post'] : linked ? [n.type==='project'?'مشروع':'خبر', THEME_COLOR[linked.theme], linked.id] : n.type==='project' ? ['مشروع','c-green','waqf'] : ['خبر','c-navy','news'];
-  return `<div class="cover news ${kind[1]} ${wide?'wide':''}" role="img" aria-label="${esc(n.title)}">
-    <span class="arc"></span><img class="wm" src="${SITE.mark}" alt="">
-    ${scene(kind[2])}<span class="cat">${kind[0]}</span>
-    <div class="txt"><div class="ttl">${esc(n.title)}</div><div class="sub">${n.date}</div></div></div>`;
+  const linked = PROJECTS.find(p => p.news == n.id) || project({3152:'waqf',2236:'siraj'}[n.id]);
+  const st = NEWS_STYLE[n.id];
+  if(!st && linked) return projectCover(linked, wide);            // خبر عن مشروع = غلاف المشروع
+  const s = st || { k:'news', big:n.title, small:'' };
+  const L = NEWS_LOOK[s.k] || NEWS_LOOK.news;
+  const long = s.big.length > 14, num = /^[\d.%]+$/.test(s.big);
+  const ring = s.pct ? `<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(s.pct/100*314.16).toFixed(1)} 314.16" transform="rotate(-90 60 60)"/><path d="M42 60 l12 12 24 -26" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>` : '';
+  return `<div class="cover poster ${L.color} k-${s.k} ${wide?'wide':''}" role="img" aria-label="${esc(n.title)}">
+    ${L.scene ? `<svg class="bg-scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[L.scene]}</svg>` : ''}
+    <img class="pm" src="${SITE.mark}" alt=""><span class="cat">${L.tag}</span>
+    <div class="mid">${ring}<div><div class="big ${num?'num':''} ${long?'long':''}">${esc(s.big)}</div>${s.small?`<div class="small">${esc(s.small)}</div>`:''}</div></div>
+    <div class="strip"><span>${SITE.short}</span><span>${n.date}</span></div></div>`;
 }
 
 /* ---------- مكوّنات ---------- */
@@ -207,7 +244,7 @@ function projectCard(p){
 function newsCard(n){
   return `<article class="card">
     <a href="news.html?id=${n.id}">${newsCover(n)}</a>
-    <div class="body">
+    <div class="body"><h3><a href="news.html?id=${n.id}">${n.title}</a></h3>
       ${n.body ? `<p>${esc(n.body.split('\n')[0]).slice(0,110)}${n.body.length>110?'…':''}</p>` : ''}
       <div class="foot"><a class="link" href="news.html?id=${n.id}">اقرأ المزيد ←</a></div></div></article>`;
 }

@@ -393,3 +393,29 @@ section{padding:84px 0}
 .cover.wide .scene{width:52cqw}
 .cover.wide .txt{left:42cqw}
 .cover .wm{left:auto;right:6cqw;top:auto;bottom:6cqw;display:none}
+
+/* ====== قالب بوستر الأخبار ====== */
+.cover.c-saudi{--c:#0a7a3d;--ink:#05502a}
+.cover.c-earth{--c:#9a6a35;--ink:#5c3a16}
+.cover.c-grey{--c:#56636b;--ink:#2f383d}
+.cover.poster .bg-scene{position:absolute;inset:auto 0 0 0;margin:auto;width:78cqw;left:11cqw;height:auto;color:var(--c);opacity:.22;z-index:-1}
+.cover.poster .pm{position:absolute;left:5cqw;top:5cqw;width:9cqw}
+.cover.poster .cat{right:5cqw;top:5.5cqw}
+.cover.poster .mid{position:absolute;inset:16cqw 6cqw 13cqw;display:flex;align-items:center;justify-content:center;gap:4cqw;text-align:center}
+.cover.poster .big{font-size:max(22px,11cqw);font-weight:700;line-height:1.1;color:var(--ink);text-wrap:balance;letter-spacing:-.5px}
+.cover.poster .big.long{font-size:max(17px,7.4cqw);line-height:1.25}
+.cover.poster .big.num{font-size:max(34px,19cqw);color:var(--c);line-height:1}
+.cover.poster .small{font-size:max(11px,3.5cqw);color:color-mix(in srgb,var(--ink) 75%,#fff);margin-top:1.6cqw;font-weight:500}
+.cover.poster .ring{width:24cqw;flex:none;color:var(--c)}
+.cover.poster.k-stat .mid{justify-content:center}
+.cover.poster .strip{position:absolute;left:0;right:0;bottom:0;height:10cqw;display:flex;justify-content:space-between;align-items:center;padding:0 5cqw;background:var(--c);color:#fff;font-size:max(10px,2.9cqw);font-weight:500}
+.cover.poster.k-condolence .big{font-weight:600}
+.cover.poster.k-national .big.num::after{content:"";display:block;width:40%;height:1.2cqw;margin:2cqw auto 0;border-radius:2cqw;background:var(--c);opacity:.35}
+.cover.poster.wide .bg-scene{width:56cqw;left:22cqw}
+.cover.poster.wide .mid{inset:12cqw 8cqw 11cqw}
+.cover.poster.wide .big{font-size:max(22px,8cqw)}
+.cover.poster.wide .big.num{font-size:max(34px,14cqw)}
+.cover.poster.wide .big.long{font-size:max(17px,5.6cqw)}
+.cover.poster.wide .strip{height:7cqw;font-size:max(11px,2cqw)}
+.cover.poster.wide .pm{width:7cqw}
+.cover.poster.wide .ring{width:18cqw}

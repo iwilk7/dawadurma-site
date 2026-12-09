@@ -149,6 +149,49 @@ post: `
   <path d="M290 230 Q205 170 120 120" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none" opacity=".5"/>
 </g>`
 };
+
+/* انتخابات — صندوق اقتراع وورقة */
+SCENES.election = `
+<g fill="currentColor">
+  <rect x="0" y="222" width="400" height="28" opacity=".18"/>
+  <path d="M184 40 h70 v70 l-10 8 h-60z" opacity=".35" transform="rotate(-8 219 80)"/>
+  <path d="M196 62 l10 10 22 -24" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6" transform="rotate(-8 219 80)"/>
+  <rect x="120" y="120" width="200" height="104" rx="10" opacity=".85"/>
+  <rect x="120" y="120" width="200" height="22" rx="10" opacity=".6"/>
+  <rect x="180" y="126" width="80" height="8" rx="4" fill="#fff" opacity=".8"/>
+  <rect x="150" y="168" width="140" height="10" rx="5" fill="#fff" opacity=".4"/>
+</g>`;
+
+/* شكر وعرفان — وسام بشريطين */
+SCENES.thanks = `
+<g fill="currentColor">
+  <rect x="0" y="222" width="400" height="28" opacity=".18"/>
+  <path d="M170 140 L150 226 L178 210 L192 236 L206 150Z M230 140 L250 226 L222 210 L208 236 L194 150Z" opacity=".55"/>
+  <circle cx="200" cy="110" r="62" opacity=".85"/>
+  <circle cx="200" cy="110" r="46" fill="#fff" opacity=".3"/>
+  <path d="M200 80 l9 19 21 3 -15 15 4 21 -19 -10 -19 10 4 -21 -15 -15 21 -3z" fill="#fff" opacity=".85"/>
+</g>`;
+
+/* يوم التأسيس — بيت نجدي طيني ونخلة */
+SCENES.founding = `
+<g fill="currentColor">
+  <rect x="0" y="222" width="400" height="28" opacity=".2"/>
+  <path d="M110 224 V96 h180 V224Z" opacity=".75"/>
+  ${Array.from({length:9},(_,i)=>`<path d="M${110+i*20} 96 l10 -14 10 14z" opacity=".75"/>`).join('')}
+  ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${120+i*21} 110 l5 8 5 -8z" fill="#fff" opacity=".45"/>`).join('')}
+  <rect x="140" y="132" width="20" height="26" fill="#fff" opacity=".45"/><rect x="240" y="132" width="20" height="26" fill="#fff" opacity=".45"/>
+  <path d="M184 224 V170 a16 16 0 0 1 32 0 V224Z" fill="#fff" opacity=".55"/>
+  <path d="M328 224 C326 190 330 160 334 136 L338 136 C336 160 336 190 340 224Z" opacity=".7"/>
+  ${[[-40,-6],[-30,-28],[-8,-38],[18,-34],[36,-14],[40,10],[-36,16]].map(([dx,dy])=>`<path d="M336 132 Q${336+dx*.5} ${132+dy-14} ${336+dx} ${132+dy}" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`).join('')}
+</g>`;
+
+/* التعزية — غصن زيتون هادئ */
+SCENES.condolence = `
+<g fill="currentColor" opacity=".55">
+  <path d="M90 200 C150 170 250 150 320 80" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${[[130,180,-30],[160,168,20],[190,158,-35],[220,146,25],[250,130,-40],[278,112,20],[300,94,-45]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="6" transform="rotate(${r} ${x} ${y})"/>`).join('')}
+</g>`;
+
 SCENES['umrah-ehsan'] = SCENES.umrah;
 SCENES.project = SCENES.waqf;
 const scene = key => `<svg class="scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[key] || SCENES.news}</svg>`;
