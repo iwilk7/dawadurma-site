@@ -495,3 +495,45 @@ section{padding:84px 0}
 @media(max-width:1000px){.co-bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:.65rem 4%;align-items:center;justify-content:space-between;gap:1rem}
  .co-bar small{display:block;color:var(--muted);font-size:.75rem}.co-bar b{color:var(--green-d);font-size:1.2rem}.co-bar .btn{flex:1;max-width:240px}
  body:has(.co-bar){padding-bottom:72px}}
+
+/* ====== الرئيسية — النسخة ب ====== */
+.hero-b{position:relative;background:var(--sand);padding-bottom:40px}
+.hb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hb-track::-webkit-scrollbar{display:none}
+.hb-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 7%,#fff),color-mix(in srgb,var(--c) 18%,#fff))}
+.hb-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);opacity:.08;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px}
+.hb-in{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:end;min-height:min(560px,70vh);padding-top:56px}
+.hb-text{padding-bottom:110px;align-self:center}
+.hb-cat{display:inline-block;background:var(--c);color:#fff;font-size:.85rem;font-weight:600;padding:.25rem .9rem;border-radius:99px}
+.hb-text h1{font-size:clamp(2.2rem,5vw,3.8rem);color:var(--ink);margin:.8rem 0 .8rem;line-height:1.15}
+.hb-text p{color:color-mix(in srgb,var(--ink) 75%,#fff);font-size:1.12rem;max-width:520px}
+.hb-text .actions{display:flex;gap:.7rem;margin-top:1.6rem;flex-wrap:wrap}
+.hb-btn{background:var(--c);color:#fff}
+.hb-btn:hover{filter:brightness(.92)}
+.hb-art{align-self:end;color:var(--c)}
+.hb-art .scene{width:100%;height:auto;display:block}
+.hb-nav{display:flex;justify-content:space-between;align-items:center;position:relative;margin-top:-92px;z-index:2;pointer-events:none}
+.hb-dots,.hb-arrows{display:flex;gap:.4rem;pointer-events:auto}
+.hb-dots button{width:10px;height:10px;border-radius:99px;border:0;background:rgba(11,63,95,.25);cursor:pointer;transition:.25s;padding:0}
+.hb-dots button.on{width:30px;background:var(--navy)}
+.hb-arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;color:var(--navy)}
+.hb-quick{position:relative;z-index:3;margin-top:28px;background:#fff;border-radius:22px;box-shadow:0 24px 50px -22px rgba(11,63,95,.35);border:1px solid var(--line);
+  padding:1rem 1.2rem;display:grid;grid-template-columns:1.2fr 1.4fr .9fr auto;gap:1rem;align-items:end}
+.hb-quick small{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.3rem}
+.hb-sel select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.7rem .8rem;background:#fff;font-weight:600;color:var(--navy)}
+.hb-quick .amounts{grid-template-columns:repeat(3,1fr);margin:0}
+.hb-custom{margin:0}
+.hb-pay{padding:.85rem 1.6rem;white-space:nowrap}
+.hb-trust{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1.4rem;color:var(--muted);font-size:.9rem}
+.hb-trust span{display:flex;align-items:center;gap:.4rem}
+.hb-trust b{color:var(--navy)}
+.hb-trust .i{color:var(--green-d)}
+@media(max-width:1000px){.hb-in{grid-template-columns:1fr;min-height:0;padding-top:36px}.hb-text{padding-bottom:0}.hb-art{max-width:520px;margin:0 auto;width:100%}
+  .hb-nav{margin-top:12px}.hb-quick{grid-template-columns:1fr 1fr}.hb-pay{grid-column:1/-1}}
+@media(max-width:640px){.hb-quick{grid-template-columns:1fr}.hb-arrows{display:none}.hb-nav{justify-content:center}}
+section.hero-b{padding:0 0 40px}
+.quick-donate.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+.quick-donate{transition:.25s}

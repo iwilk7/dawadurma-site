@@ -257,6 +257,52 @@ function thanksCard(o){
   </div></div>`;
 }
 
+/* ---------- واجهة الرئيسية (النسخة ب): سلايدر مشاريع + شريط تبرع سريع ---------- */
+const HB_COLORS = { 'c-navy':['#0B527E','#0B3F5F'], 'c-green':['#3E7F24','#2a5a15'], 'c-teal':['#16696b','#0e4a4f'], 'c-gold':['#a07a2e','#5e4515'], 'c-deep':['#0B3F5F','#082F47'] };
+function heroBHtml(open){
+  const slides = ['waqf','masjid','umrah','iftar'].map(project).filter(Boolean);
+  return `<section class="hero-b">
+    <div class="hb-track" id="hbTrack">${slides.map((p,i)=>{ const [c,ink]=HB_COLORS[THEME_COLOR[p.theme]]||HB_COLORS['c-navy'];
+      return `<article class="hb-slide" style="--c:${c};--ink:${ink}" id="hb${i}">
+        <div class="wrap hb-in">
+          <div class="hb-text">
+            <span class="hb-cat">${p.phase ? p.phase.label : p.cat}</span>
+            <h1>${p.title}</h1>
+            <p>${p.summary}</p>
+            <div class="actions"><a class="btn hb-btn" href="donate.html?p=${p.id}">تبرّع الآن</a><a class="btn btn-ghost" href="project.html?id=${p.id}">تفاصيل المشروع</a></div>
+          </div>
+          <div class="hb-art">${scene(p.id)}</div>
+        </div></article>`; }).join('')}
+    </div>
+    <div class="hb-nav wrap"><div class="hb-dots">${slides.map((p,i)=>`<button type="button" aria-label="${esc(p.title)}" data-i="${i}" class="${i?'':'on'}"></button>`).join('')}</div>
+      <div class="hb-arrows"><button type="button" data-d="-1" aria-label="السابق">→</button><button type="button" data-d="1" aria-label="التالي">←</button></div></div>
+    <div class="wrap"><div class="hb-quick">
+      <label class="hb-sel"><small>المشروع</small><select id="hbProj">${open.map(p=>`<option value="${p.id}">${p.title}</option>`).join('')}</select></label>
+      <div class="hb-amts"><small>المبلغ</small><div class="amounts" data-amounts><button data-v="50">50</button><button data-v="100" class="sel">100</button><button data-v="500">500</button></div></div>
+      <label class="custom hb-custom"><input type="number" min="1" placeholder="مبلغ آخر" data-custom><span>ر.س</span></label>
+      <button class="btn btn-apple hb-pay" onclick="goDonate(this, document.getElementById('hbProj').value)"><span>تبرّع عبر</span>${APPLE}</button>
+    </div>
+    <div class="hb-trust"><span>${icon('shield')} تقييم الحوكمة <b>${SITE.governance}</b></span><span>${icon('doc')} ترخيص رقم <b>${SITE.license}</b></span><span>${icon('clock')} منذ <b>1413هـ</b></span><span>${icon('heart')} دفع آمن عبر <b>ميسر</b></span></div>
+    </div>
+  </section>`;
+}
+function initHeroB(){
+  const tr = document.getElementById('hbTrack'); if(!tr) return;
+  const n = tr.children.length; let i = 0, timer;
+  const go = k => { i = (k+n)%n; tr.scrollTo({left: tr.children[i].offsetLeft - tr.offsetLeft, behavior:'smooth'}); };
+  const dots = $$('.hb-dots button');
+  const mark = () => dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+  tr.addEventListener('scroll', () => { const w = tr.clientWidth; const k = Math.round(Math.abs(tr.scrollLeft)/w); if(k!==i){ i=k; mark(); } }, {passive:true});
+  dots.forEach(d => d.onclick = () => { go(+d.dataset.i); mark(); restart(); });
+  $$('.hb-arrows button').forEach(b => b.onclick = () => { go(i + +b.dataset.d); mark(); restart(); });
+  const restart = () => { clearInterval(timer); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(()=>{ go(i+1); mark(); }, 6500); };
+  tr.addEventListener('pointerdown', () => clearInterval(timer));
+  restart();
+  const qd = document.querySelector('.quick-donate'), bar = document.querySelector('.hb-quick');
+  if(qd && bar) new IntersectionObserver(es => qd.classList.toggle('hide', es[0].isIntersecting)).observe(bar);
+}
+document.addEventListener('DOMContentLoaded', () => setTimeout(initHeroB, 0));
+
 /* ---------- مكوّنات ---------- */
 function projectCard(p){
   return `<article class="card" data-s="${p.status}">

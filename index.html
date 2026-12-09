@@ -12,19 +12,18 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
-<link rel="stylesheet" href="assets/css/style.css?v=202612092104">
+<link rel="stylesheet" href="assets/css/style.css?v=202612092251">
 </head>
 <body>
 <main id="app"></main>
-<script src="assets/js/data.js?v=202612092104"></script>
-<script src="assets/js/scenes.js?v=202612092104"></script>
-<script src="assets/js/main.js?v=202612092104"></script>
+<script src="assets/js/data.js?v=202612092251"></script>
+<script src="assets/js/scenes.js?v=202612092251"></script>
+<script src="assets/js/main.js?v=202612092251"></script>
 <script>
 function renderPage(){
   const w = project('waqf');
   const open = PROJECTS.filter(p=>p.status==='open');
-  $('#app').innerHTML = `
-  <section class="hero"><div class="wrap">
+  const heroA = `  <section class="hero"><div class="wrap">
     <div>
       <span class="eyebrow">منذ ${SITE.founded} في خدمة الدعوة بمحافظة ضرماء</span>
       <h1>عمل دعوي متقن<br>بأساليب <em>متجددة</em></h1>
@@ -37,8 +36,9 @@ function renderPage(){
       </div>
     </div>
     ${donateWidget(w, {tag:'المشروع الأبرز'})}
-  </div></section>
-
+  </div></section>`;
+  const heroB = window.HERO_B ? heroBHtml(open) : '';
+  $('#app').innerHTML = (window.HERO_B ? heroB : heroA) + `
   <div class="stats"><div class="wrap">${STATS.map(s=>`<div class="stat"><b data-n="${s.n}" data-plus="${s.plus?1:0}">${s.plus?'+':''}${fmt(s.n)}</b><span>${s.label}</span></div>`).join('')}</div></div>
 
   <div class="ayah"><div class="wrap">
