@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التبرع | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.15.0/moyasar.css">
+<script src="https://cdn.moyasar.com/mpf/1.15.0/moyasar.js"></script>
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+let step = 1;
+function renderPage(){
+  const pid = qs('p') || 'waqf', amt = +(qs('a') || 100);
+  $('#app').innerHTML = pageHero('إتمام التبرع', 'ثلاث خطوات بسيطة — والدفع آمن داخل الموقع.', [['التبرع']]) + `
+  <section><div class="wrap" style="max-width:760px">
+    <div class="steps"><span class="on" data-s="1">1. المشروع والمبلغ</span><span data-s="2">2. بياناتك</span><span data-s="3">3. الدفع</span></div>
+    <form class="panel" id="donForm" onsubmit="return false">
+      <div data-step="1">
+        <h3 style="margin-bottom:.8rem">اختر المشروع</h3>
+        <div class="proj-pick">${PROJECTS.filter(p=>p.status==='open').map(p=>`<label><input type="radio" name="p" value="${p.id}" ${p.id===pid?'checked':''}> ${p.title}</label>`).join('')}</div>
+        <h3 style="margin:1.2rem 0 .2rem">مبلغ التبرع</h3>
+        <div class="amounts" data-amounts>${[50,100,500,1000].map(v=>`<button data-v="${v}" class="${v===amt?'sel':''}">${v}</button>`).join('')}</div>
+        <label class="custom"><input type="number" min="1" placeholder="مبلغ آخر" data-custom value="${[50,100,500,1000].includes(amt)?'':amt}"><span>ر.س</span></label>
+        <button class="btn btn-primary btn-block" onclick="go(2)">التالي</button>
+      </div>
+      <div data-step="2" hidden>
+        <div class="form">
+          <div class="field"><label>الاسم (اختياري)</label><input id="dName" placeholder="فاعل خير"></div>
+          <div class="field"><label>رقم الجوال <span class="req">*</span></label><input id="dPhone" type="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"><div class="hint">نرسل لك إيصال التبرع على واتساب.</div></div>
+          <div class="field full"><label class="consent" style="font-weight:400;color:var(--ink)"><input type="checkbox" id="dWa" checked> أرغب باستلام الإيصال وأخبار المشروع على واتساب من رقم الجمعية الرسمي</label></div>
+          <div class="field full"><label class="consent" style="font-weight:400;color:var(--ink)"><input type="checkbox" id="dGift" onchange="$('#giftBox').hidden=!this.checked"> ${icon('gift','')} أهدِ هذا التبرع لشخص عزيز</label></div>
+          <div class="form full" id="giftBox" hidden>
+            <div class="field"><label>اسم المُهدى له</label><input id="gName"></div>
+            <div class="field"><label>جوال المُهدى له</label><input id="gPhone" type="tel" dir="ltr" style="text-align:right" placeholder="05xxxxxxxx"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.6rem;margin-top:1.4rem"><button class="btn btn-ghost" onclick="go(1)">السابق</button><button class="btn btn-primary" style="flex:1" onclick="go(3)">التالي</button></div>
+      </div>
+      <div data-step="3" hidden>
+        <div class="receipt" style="box-shadow:none;border:0;padding:0;text-align:right">
+          <dl id="summary"></dl>
+        </div>
+        <div class="mysr-form" id="mysr"></div>
+        <div id="demoPay">
+          <button class="btn btn-apple btn-block" onclick="pay()"><span>تبرّع عبر</span>${APPLE}</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:.5rem;border-radius:12px" onclick="pay()">مدى / بطاقة ائتمانية / STC Pay</button>
+          <div class="notice warn" style="margin-top:1rem">وضع العرض: لم يُضف مفتاح ميسر بعد في assets/js/data.js، فالأزرار تنقلك لصفحة الشكر مباشرة.</div>
+        </div>
+        <p class="secure">🔒 الدفع يتم عبر بوابة ميسر المرخّصة من البنك المركزي السعودي</p>
+        <button class="btn btn-ghost" style="margin-top:1rem" onclick="go(2)">السابق</button>
+      </div>
+    </form>
+  </div></section>`;
+  $('#donForm').dataset.amount = amt;
+}
+function val(){ const f=$('#donForm'); return { p: $('input[name=p]:checked').value, a: +f.dataset.amount, n: $('#dName').value.trim(), ph: $('#dPhone').value.trim(), g: $('#dGift').checked ? $('#gName').value.trim() : '' }; }
+function go(s){
+  if(s===3){ const v=val(); if(!/^0?5\d{8}$/.test(v.ph.replace(/\s/g,''))){ $('#dPhone').focus(); $('#dPhone').style.borderColor='#c0392b'; return; }
+    $('#summary').innerHTML = `<dt>المشروع</dt><dd>${project(v.p).title}</dd><dt>المبلغ</dt><dd>${fmt(v.a)} ر.س</dd><dt>الجوال</dt><dd dir="ltr">${esc(v.ph)}</dd>${v.g?`<dt>إهداء إلى</dt><dd>${esc(v.g)}</dd>`:''}`; }
+  if(s===3) mountMoyasar();
+  $$('[data-step]').forEach(d => d.hidden = d.dataset.step != s);
+  $$('.steps span').forEach(x => x.classList.toggle('on', +x.dataset.s <= s));
+  scrollTo({top:0,behavior:'smooth'});
+}
+function thanksUrl(v, ref){ return `thanks.html?p=${v.p}&a=${v.a}&n=${encodeURIComponent(v.n)}&g=${encodeURIComponent(v.g)}${ref?'&r='+ref:''}`; }
+function mountMoyasar(){
+  if(!PAYMENT.moyasarKey || !window.Moyasar) return;
+  const v = val(); $('#demoPay').hidden = true; $('#mysr').innerHTML = '';
+  const base = location.href.replace(/[^/]*$/, '');
+  Moyasar.init({
+    element: '#mysr',
+    amount: Math.round(v.a * 100),            // بالهللة
+    currency: 'SAR',
+    description: 'تبرع - ' + project(v.p).title,
+    publishable_api_key: PAYMENT.moyasarKey,
+    callback_url: base + thanksUrl(v),        // ميسر يضيف id و status للرابط
+    methods: ['applepay', 'creditcard', 'stcpay'],
+    supported_networks: ['mada', 'visa', 'mastercard'],
+    language: 'ar',
+    metadata: { project: v.p, donor_name: v.n || 'فاعل خير', donor_phone: v.ph, gift_to: v.g || '' },
+    apple_pay: { country: 'SA', label: SITE.short, validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate' }
+  });
+}
+function pay(){ const v=val(); const ref = 'DD-' + Date.now().toString().slice(-6);
+  location.href = thanksUrl(v, ref); }
+</script>
+</body>
+</html>

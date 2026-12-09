@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحوكمة والشفافية | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  $('#app').innerHTML = pageHero('الحوكمة والشفافية', 'السياسات واللوائح والقوائم المالية والتقارير — متاحة للجميع.', [['الحوكمة']]) + `
+  <section><div class="wrap">
+    <div class="grid-2" style="align-items:center;gap:2.5rem;margin-bottom:3rem">
+      <div class="score"><small>نتيجة تقييم الحوكمة لعام 2025م</small><b>${SITE.governance}</b><p>بحمد الله حصلت الجمعية على هذه النتيجة في تقييم المركز الوطني لتنمية القطاع غير الربحي.</p></div>
+      <div><span class="eyebrow">التزامنا</span><h2>شفافية كاملة أمام المتبرعين</h2><p class="muted">ننشر جميع وثائق الحوكمة وفق متطلبات المركز الوطني لتنمية القطاع غير الربحي. اختر القسم الذي تبحث عنه.</p>
+        <p style="margin-top:1rem"><a class="link" href="general-assembly.html">الجمعية العمومية وأعضاؤها ←</a></p></div>
+    </div>
+    <div class="gov-cats">${GOVERNANCE.map(g=>`<a href="#${g.id}"><span class="ic">${icon(g.icon)}</span><b>${g.title}</b><small>${g.files.length} ملف</small></a>`).join('')}</div>
+    ${GOVERNANCE.map(g=>`<div class="block" id="${g.id}"><h2>${g.title}</h2><div class="docs">${g.files.map(docRow).join('')}</div></div>`).join('')}
+  </div></section>`;
+}
+</script>
+</body>
+</html>

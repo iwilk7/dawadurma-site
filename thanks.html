@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شكراً لتبرعك | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  if(qs('status') && qs('status') !== 'paid'){
+    $('#app').innerHTML = `<section style="background:var(--sand)"><div class="wrap"><div class="receipt"><h2>لم تكتمل عملية الدفع</h2><p class="muted">${esc(qs('message')||'تعذّر إتمام العملية، لم يتم خصم أي مبلغ.')}</p><a class="btn btn-primary" style="margin-top:1rem" href="donate.html?p=${qs('p')||''}&a=${qs('a')||''}">حاول مرة أخرى</a></div></div></section>`; return; }
+  const p = project(qs('p')) || PROJECTS[0], a = +(qs('a')||100), n = qs('n') || 'فاعل خير', g = qs('g'), r = qs('id') || qs('r') || 'DD-000000';
+  const now = new Date(), t = now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+  const msg = `السلام عليكم ${n} 🌿\nجزاك الله خيراً، تم استلام تبرعك بمبلغ ${fmt(a)} ريال لمشروع «${p.title}».\nرقم العملية: ${r}\n${g?`تم إهداء التبرع إلى: ${g} وسيصله إشعار بذلك.\n`:''}إيصال التبرع: dawadurma.org.sa/r/${r}\n— ${SITE.short}`;
+  $('#app').innerHTML = `<section style="background:var(--sand)"><div class="wrap">
+    <div class="receipt">
+      <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h2 style="margin:0">جزاك الله خيراً</h2>
+      <p class="muted">تقبّل الله منك، وجعله في ميزان حسناتك.</p>
+      <dl><dt>المشروع</dt><dd>${p.title}</dd><dt>المبلغ</dt><dd>${fmt(a)} ر.س</dd><dt>رقم العملية</dt><dd>${esc(r)}</dd>${g?`<dt>إهداء إلى</dt><dd>${esc(g)}</dd>`:''}<dt>التاريخ</dt><dd>${now.toLocaleDateString('en-GB')}</dd></dl>
+      <p style="font-weight:600;color:var(--navy)">${WA.replace('<svg','<svg style="width:18px;height:18px;fill:#25D366;vertical-align:-3px"')} وصلتك هذه الرسالة على واتساب:</p>
+      <div class="wa-preview"><div class="wa-bubble">${esc(msg)}<small>${t} ✓✓</small></div></div>
+      <div style="display:flex;gap:.6rem;justify-content:center;margin-top:1.6rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send?text=${encodeURIComponent('ساهمت في مشروع «'+p.title+'» مع '+SITE.short+' — شاركني الأجر: '+location.origin+'/project.html?id='+p.id)}" target="_blank" rel="noopener">شارك الأجر مع أحبابك</a>
+        <a class="btn btn-ghost" href="projects.html">مشاريع أخرى</a>
+      </div>
+    </div>
+  </div></section>`;
+}
+</script>
+</body>
+</html>

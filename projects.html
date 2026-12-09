@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المشاريع | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  $('#app').innerHTML = pageHero('مشاريعنا', 'فرص عطاء دائمة الأثر — تبرّع مباشرة من الموقع عبر Apple Pay أو مدى.', [['المشاريع']]) + `
+  <section><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">فرص التبرع</span><h2>اختر مشروعك</h2></div>
+      <div class="chips" id="filters"><button class="on" data-f="all">الكل</button><button data-f="open">متاح للتبرع</button><button data-f="done">مكتملة</button></div></div>
+    <div class="grid" id="grid">${PROJECTS.map(projectCard).join('')}</div>
+  </div></section>`;
+  $('#filters').addEventListener('click', e => { const f = e.target.dataset.f; if(!f) return;
+    $$('#filters button').forEach(b=>b.classList.toggle('on', b===e.target));
+    $$('#grid .card').forEach(c => c.style.display = (f==='all'||c.dataset.s===f)?'':'none'); });
+}
+</script>
+</body>
+</html>

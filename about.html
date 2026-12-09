@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عن الجمعية | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  const A = ABOUT;
+  const side = [['intro','التعريف والنشأة'],['speech','كلمة رئيس الجمعية'],['board','مجلس الإدارة'],['ceo','المدير التنفيذي'],['vision','الرؤية والرسالة والأهداف'],['structure','الهيكلة الإدارية'],['license','السجل التجاري والترخيص'],['plans','الخطط التشغيلية']];
+  $('#app').innerHTML = pageHero('عن الجمعية', 'أكثر من ثلاثة عقود من العمل الدعوي في محافظة ضرماء.', [['عن الجمعية']]) + `
+  <section><div class="wrap with-side">
+    <aside class="side-nav">${side.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('')}</aside>
+    <div>
+      <div class="block prose" id="intro"><span class="eyebrow">التعريف بالجمعية</span><h2>${SITE.name}</h2>
+        <p>${A.intro}</p>
+        <div class="facts"><div><small>تاريخ التأسيس</small><b>${SITE.founded}</b></div><div><small>رقم الترخيص</small><b>${SITE.license}</b></div><div><small>تاريخ التسجيل</small><b>${SITE.licenseDate}</b></div></div>
+      </div>
+      <div class="block" id="speech"><span class="eyebrow">كلمة رئيس الجمعية</span><h2>كلمة رئيس مجلس الإدارة</h2>
+        <div class="person" style="margin-bottom:1.2rem">${imgTag(A.chairman.img, A.chairman.name)}<div><b>${A.chairman.name}</b><span class="muted">${A.chairman.role}</span></div></div>
+        <div class="prose quote">${A.chairman.speech.map(p=>`<p>${p}</p>`).join('')}</div>
+      </div>
+      <div class="block" id="board"><span class="eyebrow">مجلس الإدارة</span><h2>أعضاء مجلس الإدارة</h2>
+        <div class="board-list">${A.board.map(b=>`<div><span class="avatar">${b[0].trim()[0]}</span><span><b>${b[0]}</b><small>${b[1]}</small></span></div>`).join('')}</div>
+        <p style="margin-top:1rem"><a class="link" href="governance.html#board">وثائق مجلس الإدارة ←</a></p>
+      </div>
+      <div class="block" id="ceo"><span class="eyebrow">المدير التنفيذي</span><h2>المدير التنفيذي للجمعية</h2>
+        <div class="person">${imgTag(A.ceo.img, A.ceo.name)}<div><b>${A.ceo.name}</b><span class="muted">${A.ceo.role}</span><br><a class="link" href="mailto:${SITE.email}">${SITE.email}</a></div></div>
+      </div>
+      <div class="block" id="vision"><span class="eyebrow">الرؤية والرسالة</span><h2>إلى أين نتجه</h2>
+        <div class="vm" style="margin-bottom:1.4rem"><div><small>الرؤية</small><b>${A.vision}</b></div><div><small>الرسالة</small><b>${A.mission}</b></div></div>
+        <h3 style="margin-bottom:.8rem">أهداف الجمعية</h3><div class="goals">${A.goals.map(g=>`<div class="goal">${g}</div>`).join('')}</div>
+      </div>
+      <div class="block" id="structure"><span class="eyebrow">الهيكلة الإدارية</span><h2>الهيكل التنظيمي</h2>
+        <a class="doc-img" href="${U(A.structureImg)}" data-light>${imgTag(A.structureImg,'الهيكل التنظيمي')}</a>
+      </div>
+      <div class="block" id="license"><span class="eyebrow">السجل التجاري والترخيص</span><h2>الوثائق الرسمية</h2>
+        <div class="grid-2">
+          <div><p class="muted">السجل التجاري رقم: <b style="color:var(--navy)">${SITE.cr}</b></p><a class="doc-img" href="${U(A.crImg)}" data-light>${imgTag(A.crImg,'السجل التجاري')}</a></div>
+          <div><p class="muted">ترخيص الجمعية رقم: <b style="color:var(--navy)">${SITE.license}</b></p><a class="doc-img" href="${U(A.licenseImg)}" data-light>${imgTag(A.licenseImg,'ترخيص الجمعية')}</a></div>
+        </div>
+      </div>
+      <div class="block" id="plans"><span class="eyebrow">الخطط التشغيلية</span><h2>الخطط التشغيلية</h2>
+        <div class="docs">${A.plans.map(docRow).join('')}</div>
+      </div>
+    </div>
+  </div></section>`;
+}
+</script>
+</body>
+</html>

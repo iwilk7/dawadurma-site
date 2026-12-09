@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل معنا | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  $('#app').innerHTML = pageHero('تواصل معنا', 'يسعدنا استقبال استفساراتكم ومقترحاتكم وملحوظاتكم.', [['تواصل معنا']]) + `
+  <section><div class="wrap grid-2" style="gap:2.5rem;align-items:start">
+    <div>
+      <div class="docs" style="grid-template-columns:1fr">
+        <a class="doc" href="tel:+${SITE.phone}"><span class="fi img" style="background:var(--green-l)">${icon('phone')}</span><span>رقم الهاتف<br><b dir="ltr" style="color:var(--navy)">${SITE.phoneFmt}</b></span></a>
+        <a class="doc" href="https://api.whatsapp.com/send?phone=${SITE.phone}" target="_blank" rel="noopener"><span class="fi img" style="background:#e6f9ee">${WA.replace('<svg','<svg style="width:20px;height:20px;fill:#25D366"')}</span><span>واتساب<br><b style="color:var(--navy)">راسلنا مباشرة</b></span></a>
+        <a class="doc" href="mailto:${SITE.email}"><span class="fi img" style="background:var(--green-l)">${icon('mail')}</span><span>البريد الإلكتروني<br><b style="color:var(--navy)">${SITE.email}</b></span></a>
+        <a class="doc" href="${SITE.map}" target="_blank" rel="noopener"><span class="fi img" style="background:var(--green-l)">${icon('pin')}</span><span>العنوان<br><b style="color:var(--navy)">${SITE.address}</b></span></a>
+      </div>
+      <a class="btn btn-ghost btn-block" style="margin-top:1rem" href="${SITE.map}" target="_blank" rel="noopener">${icon('pin')} افتح الموقع في خرائط Google</a>
+    </div>
+    <form class="panel form" onsubmit="return done(this,'تم إرسال رسالتك، وسنرد عليك في أقرب وقت.')">
+      <h3 class="full">أرسل لنا رسالة</h3>
+      <div class="field full"><label>نوع الطلب <span class="req">*</span></label><select required><option value="">حدد نوع الطلب</option><option>استفسار</option><option>مقترحات</option><option>شكاوى</option><option>الإبلاغ عن مخالفة</option><option>طلب انضمام للجمعية العمومية</option></select></div>
+      <div class="field"><label>الاسم <span class="req">*</span></label><input required></div>
+      <div class="field"><label>رقم الجوال <span class="req">*</span></label><input type="tel" required dir="ltr" style="text-align:right" placeholder="05xxxxxxxx"></div>
+      <div class="field full"><label>البريد الإلكتروني</label><input type="email"></div>
+      <div class="field full"><label>عنوان الرسالة (اختياري)</label><input></div>
+      <div class="field full"><label>الرسالة <span class="req">*</span></label><textarea required></textarea></div>
+      <div class="full"><button class="btn btn-primary">إرسال</button></div>
+    </form>
+  </div></section>`;
+}
+</script>
+</body>
+</html>

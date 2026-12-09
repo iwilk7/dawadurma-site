@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل العضوية | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  const T = MEMBERSHIP_TERMS;
+  const f = (l, t='text', req=true, extra='') => `<div class="field"><label>${l} ${req?'<span class="req">*</span>':''}</label><input type="${t}" ${req?'required':''} ${extra}></div>`;
+  $('#app').innerHTML = pageHero('تسجيل العضوية', 'عضوية الجمعية العمومية لجمعية الدعوة بضرماء.', [['شارك معنا'],['تسجيل العضوية']]) + `
+  <section><div class="wrap with-side">
+    <aside class="side-nav"><a href="#terms">شروط العضوية</a><a href="#form">نموذج التسجيل</a></aside>
+    <div>
+      <div class="block" id="terms"><h2>شروط العضوية</h2>
+        <div class="grid-2">
+          <div class="panel"><h3 style="margin-bottom:.6rem">يجب أن تتوفر في العضو</h3><div class="goals">${T.conditions.map(c=>`<div class="goal">${c}</div>`).join('')}</div></div>
+          <div class="panel"><h3 style="margin-bottom:.6rem">التزامات العضو</h3><div class="goals">${T.duties.map(c=>`<div class="goal">${c}</div>`).join('')}</div>
+            <h3 style="margin:1.2rem 0 .6rem">فقدان العضوية</h3><ul style="padding-inline-start:1.2rem;color:var(--muted);font-size:.92rem">${T.loss.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+        </div>
+        <div class="notice warn" style="margin-top:1rem">${T.note}</div>
+      </div>
+      <div class="block" id="form"><h2>نموذج التسجيل</h2>
+        <form class="panel form" onsubmit="return done(this,'تم استلام طلبك، وسيتم التواصل معك لإكمال سداد رسوم العضوية.')">
+          ${f('الاسم الرباعي')}${f('تاريخ الميلاد','date')}${f('المهنة')}${f('المؤهل')}${f('عنوان العمل','text',false)}${f('رقم الهوية الوطنية','text',true,'inputmode="numeric"')}
+          ${f('رقم الجوال','tel',true,'dir="ltr" placeholder="05xxxxxxxx" style="text-align:right"')}${f('البريد الإلكتروني','email')}${f('عنوان الإقامة')}
+          <div class="field"><label>نوع العضوية <span class="req">*</span></label><select required><option value="">اختر</option><option>عضو عامل</option><option>عضو منتسب</option><option>عضو فخري</option></select></div>
+          <div class="field full"><label>طريقة سداد رسوم العضوية</label><div class="checks">${['Apple Pay','مدى','فيزا / ماستركارد','تحويل بنكي'].map((m,i)=>`<label><input type="radio" name="pm" ${i===0?'checked':''}> ${m}</label>`).join('')}</div></div>
+          <div class="field full"><label class="consent" style="font-weight:400;color:var(--ink)"><input type="checkbox" required> قرأت الأحكام والشروط وأوافق عليها</label></div>
+          <div class="full"><button class="btn btn-primary">إرسال الطلب</button></div>
+        </form>
+      </div>
+    </div>
+  </div></section>`;
+}
+</script>
+</body>
+</html>

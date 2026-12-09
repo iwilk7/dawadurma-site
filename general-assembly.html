@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجمعية العمومية | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  const as = GOVERNANCE.find(g=>g.id==='assembly');
+  $('#app').innerHTML = pageHero('الجمعية العمومية', 'أعلى سلطة في الجمعية — أعضاؤها ومحاضر اجتماعاتها.', [['الحوكمة','governance.html'],['الجمعية العمومية']]) + `
+  <section><div class="wrap">
+    <div class="block"><h2>أعضاء الجمعية العمومية</h2><p class="muted" style="margin-bottom:1rem">${MEMBERS.length} عضواً</p>
+      <div class="board-list">${MEMBERS.map((m,i)=>`<div><span class="avatar">${i+1}</span><span><b>${m}</b></span></div>`).join('')}</div></div>
+    <div class="block"><h2>محاضر الاجتماعات والوثائق</h2><div class="docs">${as.files.map(docRow).join('')}</div></div>
+    <div class="cta-band"><div><h2>انضم لعضوية الجمعية العمومية</h2><p>شارك في توجيه مسيرة الجمعية وقراراتها.</p></div><a class="btn btn-white" href="membership.html">تسجيل العضوية</a></div>
+  </div></section>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التوظيف | جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  $('#app').innerHTML = pageHero('التوظيف', 'انضم لفريق عمل جمعية الدعوة بضرماء.', [['شارك معنا'],['التوظيف']]) + `
+  <section><div class="wrap" style="max-width:860px">
+    <div class="empty">${icon('bag').replace('<svg','<svg style="width:44px;height:44px;stroke:var(--muted);fill:none;stroke-width:1.5;margin:0 auto .8rem"')}<h3>لا توجد وظائف شاغرة حالياً</h3><p>تابع هذه الصفحة أو حسابات الجمعية لمعرفة الوظائف عند الإعلان عنها.</p></div>
+    <h2 style="margin-top:2.5rem">سجّل اهتمامك</h2><p class="muted" style="margin-bottom:1rem">أرسل سيرتك الذاتية وسنتواصل معك عند توفر وظيفة مناسبة.</p>
+    <form class="panel form" onsubmit="return done(this,'تم استلام سيرتك الذاتية، شكراً لاهتمامك.')">
+      <div class="field"><label>الاسم <span class="req">*</span></label><input required></div>
+      <div class="field"><label>رقم الجوال <span class="req">*</span></label><input type="tel" required dir="ltr" style="text-align:right" placeholder="05xxxxxxxx"></div>
+      <div class="field"><label>البريد الإلكتروني</label><input type="email"></div>
+      <div class="field"><label>المجال المهتم به</label><select><option>محاسبة ومالية</option><option>تنمية موارد</option><option>دعوي</option><option>إداري</option><option>إعلام وتسويق</option></select></div>
+      <div class="field full"><label>السيرة الذاتية <span class="req">*</span></label><input type="file" required accept=".pdf,.doc,.docx"></div>
+      <div class="full"><button class="btn btn-primary">إرسال</button></div>
+    </form>
+  </div></section>`;
+}
+</script>
+</body>
+</html>

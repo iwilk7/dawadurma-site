@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء</title>
+<meta name="description" content="جمعية الدعوة والإرشاد وتوعية الجاليات بضرماء — عمل دعوي متقن بأساليب متجددة. ترخيص رقم 3543.">
+<meta name="claude:search" content="الموقع الجديد لجمعية الدعوة والإرشاد وتوعية الجاليات بضرماء: مشاريع وفرص تبرع، أخبار، حوكمة وشفافية، تطوع وعضوية. تصميم عربي بألوان الهوية الكحلي والأخضر مع صفحة تبرع بخطوات بسيطة.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPage(){
+  const w = project('waqf');
+  const open = PROJECTS.filter(p=>p.status==='open');
+  $('#app').innerHTML = `
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="eyebrow">منذ ${SITE.founded} في خدمة الدعوة بمحافظة ضرماء</span>
+      <h1>عمل دعوي متقن<br>بأساليب <em>متجددة</em></h1>
+      <p class="lead">نشر العلم الشرعي، ودعوة غير المسلمين والتعريف بالإسلام، ونشر الوسطية — بدعم أهل الخير ووقت المتطوعين وجهد منسوبي الجمعية.</p>
+      <div class="actions"><a href="projects.html" class="btn btn-primary">تصفّح المشاريع</a><a href="about.html" class="btn btn-ghost">تعرّف على الجمعية</a></div>
+      <div class="trust">
+        <div><span class="ic-box">${icon('shield')}</span><span><strong>${SITE.governance}</strong>تقييم الحوكمة 2025</span></div>
+        <div><span class="ic-box">${icon('doc')}</span><span><strong>${SITE.license}</strong>رقم الترخيص</span></div>
+        <div><span class="ic-box">${icon('clock')}</span><span><strong>+33 سنة</strong>من العطاء</span></div>
+      </div>
+    </div>
+    ${donateWidget(w, {tag:'المشروع الأبرز'})}
+  </div></section>
+
+  <div class="stats"><div class="wrap">${STATS.map(s=>`<div class="stat"><b data-n="${s.n}" data-plus="${s.plus?1:0}">${s.plus?'+':''}${fmt(s.n)}</b><span>${s.label}</span></div>`).join('')}</div></div>
+
+  <section><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">فرص العطاء</span><h2>ساهم في أثرٍ يدوم</h2><p>اختر المشروع الذي تحب أن تدعمه، وتبرّع خلال ثوانٍ عبر Apple Pay أو مدى.</p></div>
+      <a href="projects.html" class="btn btn-ghost">كل المشاريع</a></div>
+    <div class="grid">${open.slice(0,3).map(projectCard).join('')}</div>
+  </div></section>
+
+  <section style="background:var(--sand)"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">المركز الإعلامي</span><h2>آخر الأخبار</h2></div><a href="media.html" class="btn btn-ghost">كل الأخبار</a></div>
+    <div class="grid">${NEWS.filter(n=>n.type!=='post').slice(0,3).map(newsCard).join('')}</div>
+  </div></section>
+
+  <section><div class="wrap grid-2" style="align-items:center;gap:3rem">
+    <div class="score"><small>نتيجة تقييم الحوكمة لعام 2025م</small><b>${SITE.governance}</b>
+      <p>بعطائكم نرتقي، وبجهودكم يستمر الأثر. شكراً لأعضاء الجمعية العمومية ومجلس الإدارة والمتطوعين والداعمين.</p></div>
+    <div><span class="eyebrow">الحوكمة والشفافية</span><h2>كل ريال له أثر موثّق</h2>
+      <p class="muted" style="margin-bottom:1.4rem">نلتزم بالإفصاح الكامل: القوائم المالية، التقارير السنوية، السياسات واللوائح، ومحاضر الجمعية العمومية — كلها متاحة للجميع.</p>
+      <div class="docs">${[['القوائم المالية','financial','file'],['التقارير السنوية','annual','chart'],['السياسات المعتمدة','policies','shield'],['التراخيص','licenses','badge']].map(d=>`<a class="doc" href="governance.html#${d[1]}"><span class="fi img" style="background:var(--green-l)">${icon(d[2])}</span><span>${d[0]}</span></a>`).join('')}</div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">شركاء النجاح</span><h2>شركاؤنا في الأثر</h2></div>
+    <div class="marquee"><div class="marquee-track">${[...PARTNERS,...PARTNERS].map(partnerItem).join('')}</div></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="cta-band"><div><h2>كن جزءاً من الأثر</h2><p>تطوّع بوقتك، أو انضم لعضوية الجمعية العمومية.</p></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a href="volunteer.html" class="btn btn-white">سجّل متطوعاً</a><a href="membership.html" class="btn" style="background:rgba(255,255,255,.15);color:#fff">طلب العضوية</a></div></div>
+  </div></section>`;
+}
+</script>
+</body>
+</html>
