@@ -303,6 +303,31 @@ function initHeroB(){
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(initHeroB, 0));
 
+/* ---------- واجهة الرئيسية (النسخة ج): هوية الجمعية ورسالتها ---------- */
+function heroCHtml(){
+  const pillars = [
+    ['book','العلم الشرعي','تبصير المسلمين بأمور دينهم عقيدةً وعبادةً ومعاملةً وأخلاقاً.', STATS[1]],
+    ['users','توعية الجاليات','دعوة غير المسلمين وتعريفهم بالإسلام وبيان محاسنه لهم.', STATS[0]],
+    ['shield','الوسطية والتقنية','نشر الوسطية وحماية المجتمع من الغلو، وتسخير التقنية في الدعوة.', STATS[3]]
+  ];
+  return `<section class="hero-c"><div class="wrap hc-in">
+    <div class="hc-text">
+      <span class="eyebrow">${SITE.name} · منذ 1413هـ</span>
+      <h1>الدعوة إلى الله<br><em>بعلمٍ وعمل</em></h1>
+      <p class="lead">أكثر من ثلاثين عاماً في محافظة ضرماء: نعلّم العلم الشرعي، ونعرّف غير المسلمين بالإسلام، وننشر الوسطية — بدعم أهل الخير وجهد المتطوعين.</p>
+      <div class="actions"><a href="about.html" class="btn btn-navy">تعرّف على الجمعية</a><a href="media.html" class="btn btn-ghost">شاهد أثرنا</a><a href="donate.html" class="link hc-support">ادعم رسالتنا ←</a></div>
+    </div>
+    <div class="hc-art" aria-hidden="true">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <img src="${SITE.mark}" alt="">
+      <span class="hc-badge b1"><b>${SITE.governance}</b>تقييم الحوكمة</span>
+      <span class="hc-badge b2"><b>${SITE.license}</b>رقم الترخيص</span>
+    </div>
+  </div>
+  <div class="wrap hc-pillars">${pillars.map(([ic,t,d,st])=>`<div class="hc-p"><span class="ic-box">${icon(ic)}</span><div><h3>${t}</h3><p>${d}</p><span class="hc-num"><b>${st.plus?'+':''}${fmt(st.n)}</b> ${st.label}</span></div></div>`).join('')}</div>
+  </section>`;
+}
+
 /* ---------- مكوّنات ---------- */
 function projectCard(p){
   return `<article class="card" data-s="${p.status}">
