@@ -192,6 +192,15 @@ SCENES.condolence = `
   ${[[130,180,-30],[160,168,20],[190,158,-35],[220,146,25],[250,130,-40],[278,112,20],[300,94,-45]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="6" transform="rotate(${r} ${x} ${y})"/>`).join('')}
 </g>`;
 
+/* التبرع العام — كفّان تحملان قلباً */
+SCENES.general = `
+<g fill="currentColor">
+  <rect x="0" y="222" width="400" height="28" opacity=".18"/>
+  <path d="M200 150 C160 120 140 96 154 74 C166 56 190 60 200 78 C210 60 234 56 246 74 C260 96 240 120 200 150Z" opacity=".9"/>
+  <path d="M168 84 C174 74 184 74 190 82" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
+  <path d="M96 224 C96 190 112 170 140 160 L196 160 C206 160 210 172 200 178 L160 182 L222 184 C236 184 236 200 222 200 L150 204" opacity=".55"/>
+  <path d="M304 224 C304 190 288 170 260 160 L204 160 C194 160 190 172 200 178 L240 182" opacity=".4"/>
+</g>`;
 SCENES['umrah-ehsan'] = SCENES.umrah;
 SCENES.project = SCENES.waqf;
 const scene = key => `<svg class="scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[key] || SCENES.news}</svg>`;

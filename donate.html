@@ -12,15 +12,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
-<link rel="stylesheet" href="assets/css/style.css?v=202612092054">
+<link rel="stylesheet" href="assets/css/style.css?v=202612092100">
 <link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.15.0/moyasar.css">
 <script src="https://cdn.moyasar.com/mpf/1.15.0/moyasar.js"></script>
 </head>
 <body>
 <main id="app"></main>
-<script src="assets/js/data.js?v=202612092054"></script>
-<script src="assets/js/scenes.js?v=202612092054"></script>
-<script src="assets/js/main.js?v=202612092054"></script>
+<script src="assets/js/data.js?v=202612092100"></script>
+<script src="assets/js/scenes.js?v=202612092100"></script>
+<script src="assets/js/main.js?v=202612092100"></script>
 <script>
 let step = 1;
 function renderPage(){
@@ -42,11 +42,12 @@ function renderPage(){
           <div class="field"><label>الاسم (اختياري)</label><input id="dName" placeholder="فاعل خير"></div>
           <div class="field"><label>رقم الجوال <span class="req">*</span></label><input id="dPhone" type="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"><div class="hint">نرسل لك إيصال التبرع على واتساب.</div></div>
           <div class="field full"><label class="consent" style="font-weight:400;color:var(--ink)"><input type="checkbox" id="dWa" checked> أرغب باستلام الإيصال وأخبار المشروع على واتساب من رقم الجمعية الرسمي</label></div>
-          <div class="field full"><label class="consent" style="font-weight:400;color:var(--ink)"><input type="checkbox" id="dGift" onchange="$('#giftBox').hidden=!this.checked"> ${icon('gift','')} أهدِ هذا التبرع لشخص عزيز</label></div>
-          <div class="form full" id="giftBox" hidden>
-            <div class="field"><label>اسم المُهدى له</label><input id="gName"></div>
-            <div class="field"><label>جوال المُهدى له</label><input id="gPhone" type="tel" dir="ltr" style="text-align:right" placeholder="05xxxxxxxx"></div>
-          </div>
+        </div>
+        <h3 style="margin:1.4rem 0 .7rem">نوع التبرع</h3>
+        <div class="dtype" id="dtype">${Object.entries(DON_TYPES).map(([k,l],i)=>`<label><input type="radio" name="t" value="${k}" ${i===0?'checked':''}>${l}</label>`).join('')}</div>
+        <div class="form" id="onBox" hidden>
+          <div class="field"><label id="onLabel">الاسم</label><input id="onName"></div>
+          <div class="field"><label id="onPhLabel">جواله (اختياري)</label><input id="onPhone" type="tel" dir="ltr" style="text-align:right" placeholder="05xxxxxxxx"><div class="hint" id="onHint"></div></div>
         </div>
         <div style="display:flex;gap:.6rem;margin-top:1.4rem"><button class="btn btn-ghost" onclick="go(1)">السابق</button><button class="btn btn-primary" style="flex:1" onclick="go(3)">التالي</button></div>
       </div>
@@ -66,17 +67,21 @@ function renderPage(){
     </form>
   </div></section>`;
   $('#donForm').dataset.amount = amt;
+  const T = { gift:['اسم المُهدى له','جوال المُهدى له','نرسل له بطاقة إهداء باسمه على واتساب.'], dead:['اسم المتوفى','جوال أحد أقاربه (اختياري)','نرسل لأهله بطاقة «صدقة جارية عنه».'], sick:['اسم المريض','جواله أو جوال أحد أقاربه (اختياري)','نرسل له بطاقة فيها دعاء بالشفاء.'] };
+  $('#dtype').addEventListener('change', e => { const k = e.target.value; $('#onBox').hidden = k==='self';
+    if(T[k]){ $('#onLabel').textContent=T[k][0]; $('#onPhLabel').textContent=T[k][1]; $('#onHint').textContent=T[k][2]; } });
 }
-function val(){ const f=$('#donForm'); return { p: $('input[name=p]:checked').value, a: +f.dataset.amount, n: $('#dName').value.trim(), ph: $('#dPhone').value.trim(), g: $('#dGift').checked ? $('#gName').value.trim() : '' }; }
+function val(){ const f=$('#donForm'), t=$('input[name=t]:checked').value; return { p: $('input[name=p]:checked').value, a: +f.dataset.amount, n: $('#dName').value.trim(), ph: $('#dPhone').value.trim(), t, on: t==='self' ? '' : $('#onName').value.trim(), oph: t==='self' ? '' : $('#onPhone').value.trim() }; }
 function go(s){
+  if(s===3 && $('input[name=t]:checked').value!=='self' && !$('#onName').value.trim()){ $('#onName').focus(); $('#onName').style.borderColor='#c0392b'; return; }
   if(s===3){ const v=val(); if(!/^0?5\d{8}$/.test(v.ph.replace(/\s/g,''))){ $('#dPhone').focus(); $('#dPhone').style.borderColor='#c0392b'; return; }
-    $('#summary').innerHTML = `<dt>المشروع</dt><dd>${project(v.p).title}</dd><dt>المبلغ</dt><dd>${fmt(v.a)} ر.س</dd><dt>الجوال</dt><dd dir="ltr">${esc(v.ph)}</dd>${v.g?`<dt>إهداء إلى</dt><dd>${esc(v.g)}</dd>`:''}`; }
+    $('#summary').innerHTML = `<dt>المشروع</dt><dd>${project(v.p).title}</dd><dt>المبلغ</dt><dd>${fmt(v.a)} ر.س</dd><dt>الجوال</dt><dd dir="ltr">${esc(v.ph)}</dd>${v.on?`<dt>${DON_TYPES[v.t]}</dt><dd>${esc(v.on)}</dd>`:''}`; }
   if(s===3) mountMoyasar();
   $$('[data-step]').forEach(d => d.hidden = d.dataset.step != s);
   $$('.steps span').forEach(x => x.classList.toggle('on', +x.dataset.s <= s));
   scrollTo({top:0,behavior:'smooth'});
 }
-function thanksUrl(v, ref){ return `thanks.html?p=${v.p}&a=${v.a}&n=${encodeURIComponent(v.n)}&g=${encodeURIComponent(v.g)}${ref?'&r='+ref:''}`; }
+function thanksUrl(v, ref){ return `thanks.html?p=${v.p}&a=${v.a}&n=${encodeURIComponent(v.n)}&t=${v.t}&on=${encodeURIComponent(v.on)}${ref?'&r='+ref:''}`; }
 function mountMoyasar(){
   if(!PAYMENT.moyasarKey || !window.Moyasar) return;
   const v = val(); $('#demoPay').hidden = true; $('#mysr').innerHTML = '';
@@ -91,7 +96,7 @@ function mountMoyasar(){
     methods: ['applepay', 'creditcard', 'stcpay'],
     supported_networks: ['mada', 'visa', 'mastercard'],
     language: 'ar',
-    metadata: { project: v.p, donor_name: v.n || 'فاعل خير', donor_phone: v.ph, gift_to: v.g || '' },
+    metadata: { project: v.p, donor_name: v.n || 'فاعل خير', donor_phone: v.ph, type: v.t, on_behalf: v.on || '', on_behalf_phone: v.oph || '' },
     apple_pay: { country: 'SA', label: SITE.short, validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate' }
   });
 }

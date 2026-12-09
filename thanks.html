@@ -12,30 +12,37 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
-<link rel="stylesheet" href="assets/css/style.css?v=202612092054">
+<link rel="stylesheet" href="assets/css/style.css?v=202612092100">
 </head>
 <body>
 <main id="app"></main>
-<script src="assets/js/data.js?v=202612092054"></script>
-<script src="assets/js/scenes.js?v=202612092054"></script>
-<script src="assets/js/main.js?v=202612092054"></script>
+<script src="assets/js/data.js?v=202612092100"></script>
+<script src="assets/js/scenes.js?v=202612092100"></script>
+<script src="assets/js/main.js?v=202612092100"></script>
 <script>
 function renderPage(){
   if(qs('status') && qs('status') !== 'paid'){
     $('#app').innerHTML = `<section style="background:var(--sand)"><div class="wrap"><div class="receipt"><h2>لم تكتمل عملية الدفع</h2><p class="muted">${esc(qs('message')||'تعذّر إتمام العملية، لم يتم خصم أي مبلغ.')}</p><a class="btn btn-primary" style="margin-top:1rem" href="donate.html?p=${qs('p')||''}&a=${qs('a')||''}">حاول مرة أخرى</a></div></div></section>`; return; }
-  const p = project(qs('p')) || PROJECTS[0], a = +(qs('a')||100), n = qs('n') || 'فاعل خير', g = qs('g'), r = qs('id') || qs('r') || 'DD-000000';
-  const now = new Date(), t = now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
-  const msg = `السلام عليكم ${n} 🌿\nجزاك الله خيراً، تم استلام تبرعك بمبلغ ${fmt(a)} ريال لمشروع «${p.title}».\nرقم العملية: ${r}\n${g?`تم إهداء التبرع إلى: ${g} وسيصله إشعار بذلك.\n`:''}إيصال التبرع: dawadurma.org.sa/r/${r}\n— ${SITE.short}`;
+  const p = project(qs('p')) || PROJECTS[0], a = +(qs('a')||100), n = qs('n') || '', t = qs('t') || 'self', on = qs('on') || '', r = qs('id') || qs('r') || 'DD-000000';
+  const now = new Date(), tm = now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}), dt = now.toLocaleDateString('en-GB');
+  const base = { type:t, donor:n, on, project:p.title, ref:r, date:dt };
+  const extra = { gift:`أهديت ${on} صدقة، وسيصله إشعار بذلك.`, dead:`تقبّل الله صدقتك عن ${on}، وأرسلنا لأهله بطاقة «صدقة جارية».`, sick:`تقبّل الله صدقتك عن ${on}، نسأل الله له الشفاء.` }[t] || '';
+  const msg = `السلام عليكم ${n||'فاعل خير'} 🌿\nجزاك الله خيراً، تم استلام تبرعك بمبلغ ${fmt(a)} ريال لمشروع «${p.title}».\n${extra?extra+'\n':''}رقم العملية: ${r}\n— ${SITE.short}`;
+  const recipLabel = { gift:`بطاقة الإهداء اللي توصل لـ ${on}`, dead:'البطاقة اللي توصل لأهل المتوفى', sick:`البطاقة اللي توصل لـ ${on}` }[t];
   $('#app').innerHTML = `<section style="background:var(--sand)"><div class="wrap">
-    <div class="receipt">
+    <div class="receipt" style="max-width:${t==='self'?'560':'860'}px">
       <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
       <h2 style="margin:0">جزاك الله خيراً</h2>
       <p class="muted">تقبّل الله منك، وجعله في ميزان حسناتك.</p>
-      <dl><dt>المشروع</dt><dd>${p.title}</dd><dt>المبلغ</dt><dd>${fmt(a)} ر.س</dd><dt>رقم العملية</dt><dd>${esc(r)}</dd>${g?`<dt>إهداء إلى</dt><dd>${esc(g)}</dd>`:''}<dt>التاريخ</dt><dd>${now.toLocaleDateString('en-GB')}</dd></dl>
-      <p style="font-weight:600;color:var(--navy)">${WA.replace('<svg','<svg style="width:18px;height:18px;fill:#25D366;vertical-align:-3px"')} وصلتك هذه الرسالة على واتساب:</p>
-      <div class="wa-preview"><div class="wa-bubble">${esc(msg)}<small>${t} ✓✓</small></div></div>
+      <dl><dt>المشروع</dt><dd>${p.title}</dd><dt>المبلغ</dt><dd>${fmt(a)} ر.س</dd><dt>رقم العملية</dt><dd>${esc(r)}</dd>${on?`<dt>${DON_TYPES[t]}</dt><dd>${esc(on)}</dd>`:''}<dt>التاريخ</dt><dd>${dt}</dd></dl>
+      <div class="cards-pair">
+        <div><h4>بطاقة الشكر باسمك</h4>${thanksCard({...base, to:'donor'})}</div>
+        ${t!=='self' ? `<div><h4>${esc(recipLabel)}</h4>${thanksCard({...base, to:'recipient'})}</div>` : ''}
+      </div>
+      <p style="font-weight:600;color:var(--navy)">${WA.replace('<svg','<svg style="width:18px;height:18px;fill:#25D366;vertical-align:-3px"')} توصلك البطاقة مع هذه الرسالة على واتساب:</p>
+      <div class="wa-preview"><div class="wa-bubble">${esc(msg)}<small>${tm} ✓✓</small></div></div>
       <div style="display:flex;gap:.6rem;justify-content:center;margin-top:1.6rem;flex-wrap:wrap">
-        <a class="btn btn-primary" href="https://api.whatsapp.com/send?text=${encodeURIComponent('ساهمت في مشروع «'+p.title+'» مع '+SITE.short+' — شاركني الأجر: '+location.origin+'/project.html?id='+p.id)}" target="_blank" rel="noopener">شارك الأجر مع أحبابك</a>
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send?text=${encodeURIComponent('ساهمت في «'+p.title+'» مع '+SITE.short+'، والدال على الخير كفاعله: '+location.href.replace(/thanks\.html.*$/,'project.html?id='+p.id))}" target="_blank" rel="noopener">دُلّ على الخير</a>
         <a class="btn btn-ghost" href="projects.html">مشاريع أخرى</a>
       </div>
     </div>

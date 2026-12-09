@@ -34,7 +34,7 @@ const APPLE = '<svg viewBox="0 0 50 20"><path d="M9.3 2.6c-.6.7-1.5 1.2-2.4 1.1-
 const WA = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6c-3-1.3-5-4.4-5.2-4.6-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>';
 const X_ICON = '<svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L1.8 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></svg>';
 const YT = '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>';
-const PROJ_ICON = { waqf:'building', masjid:'mosque', umrah:'kaaba', duat:'user', iftar:'moon', siraj:'sun', 'umrah-ehsan':'kaaba' };
+const PROJ_ICON = { general:'heart', waqf:'building', masjid:'mosque', umrah:'kaaba', duat:'user', iftar:'moon', siraj:'sun', 'umrah-ehsan':'kaaba' };
 
 /* ---------- أدوات ---------- */
 const $ = (s, r=document) => r.querySelector(s);
@@ -178,6 +178,7 @@ function countUp(){
 
 /* ---------- قالب الغلاف الموحّد ---------- */
 const THEME_COLOR = { t1:'c-navy', t2:'c-green', t3:'c-gold', t4:'c-teal', t5:'c-green', t6:'c-deep' };
+const DON_TYPES = { self:'عن نفسي', gift:'إهداء', dead:'عن متوفى', sick:'عن مريض' };
 function projectCover(p, wide=false){
   const tag = p.status==='done' ? '<span class="cat done">✓ مكتمل</span>' : `<span class="cat">${p.phase ? p.phase.label : p.cat}</span>`;
   return `<div class="cover ${THEME_COLOR[p.theme]||'c-navy'} ${wide?'wide':''}" role="img" aria-label="${esc(p.title)}">
@@ -229,6 +230,31 @@ function newsCover(n, wide=false){
     <img class="pm" src="${SITE.mark}" alt=""><span class="cat">${L.tag}</span>
     <div class="mid">${ring}<div><div class="big ${num?'num':''} ${long?'long':''}">${esc(s.big)}</div>${s.small?`<div class="small">${esc(s.small)}</div>`:''}</div></div>
     <div class="strip"><span>${SITE.short}</span><span>${n.date}</span></div></div>`;
+}
+
+/* ---------- بطاقة الشكر (نفس تصميم صورة الواتساب) ---------- */
+function thanksCard(o){
+  // o: {type, donor, on, project, ref, date, to}  to='donor' | 'recipient'
+  let hi, name, msg;
+  const P = `<b>${esc(o.project)}</b>`;
+  if(o.to === 'recipient'){
+    if(o.type==='gift'){ hi='أهداك'; name=esc(o.donor||'محبٌّ لك'); msg=`صدقةً في ${P}، جعلها الله في ميزان حسناتكما.`; }
+    else if(o.type==='dead'){ hi='صدقة جارية عن'; name=esc(o.on); msg=`قدّمها ${esc(o.donor||'محبٌّ له')} في ${P}، رحمه الله وجعلها نوراً له.`; }
+    else { hi='صدقة عن'; name=esc(o.on); msg=`قدّمها ${esc(o.donor||'محبٌّ له')} في ${P}، نسأل الله له الشفاء العاجل.`; }
+  } else {
+    hi='شكراً لك'; name=esc(o.donor||'فاعل خير');
+    msg = o.type==='dead' ? `تقبّل الله صدقتك عن ${esc(o.on)} في ${P}، وجعلها نوراً له.` :
+          o.type==='sick' ? `تقبّل الله صدقتك عن ${esc(o.on)} في ${P}، وكتب له الشفاء.` :
+          o.type==='gift' ? `أهديت ${esc(o.on)} صدقةً في ${P}، وسيصله إشعار بذلك.` :
+          `بعطائك نمضي في ${P}، ويبقى أجره جارياً لك بإذن الله.`;
+  }
+  return `<div class="tcard"><div class="tc-in">
+    <div class="tc-top"><img src="${SITE.logoWhite}" alt=""></div>
+    <div class="tc-main"><div class="tc-hi">${hi}</div><div class="tc-name">${name}</div><div class="tc-msg">${msg}</div></div>
+    <div class="tc-box"><div class="tc-proj">${o.to==='recipient'?'في مشروع':'ساهمت في'}</div><div class="tc-pname">${esc(o.project)}</div>
+      <div class="tc-dua">${o.type==='dead'?'اللهم اغفر له وارحمه':o.type==='sick'?'اللهم اشفه شفاءً لا يغادر سقماً':'جعله الله في ميزان حسناتك'}</div>
+      <div class="tc-foot"><span>dawadurma.org.sa</span><span>${esc(o.ref)} · ${esc(o.date)}</span></div></div>
+  </div></div>`;
 }
 
 /* ---------- مكوّنات ---------- */

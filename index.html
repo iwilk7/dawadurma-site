@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
-<link rel="stylesheet" href="assets/css/style.css?v=202612092054">
+<link rel="stylesheet" href="assets/css/style.css?v=202612092100">
 </head>
 <body>
 <main id="app"></main>
-<script src="assets/js/data.js?v=202612092054"></script>
-<script src="assets/js/scenes.js?v=202612092054"></script>
-<script src="assets/js/main.js?v=202612092054"></script>
+<script src="assets/js/data.js?v=202612092100"></script>
+<script src="assets/js/scenes.js?v=202612092100"></script>
+<script src="assets/js/main.js?v=202612092100"></script>
 <script>
 function renderPage(){
   const w = project('waqf');
@@ -40,6 +40,11 @@ function renderPage(){
   </div></section>
 
   <div class="stats"><div class="wrap">${STATS.map(s=>`<div class="stat"><b data-n="${s.n}" data-plus="${s.plus?1:0}">${s.plus?'+':''}${fmt(s.n)}</b><span>${s.label}</span></div>`).join('')}</div></div>
+
+  <div class="ayah"><div class="wrap">
+    <q>﴿وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا﴾</q><small>سورة فصلت: 33</small>
+    <div class="hadith">«من دلّ على خيرٍ فله مثلُ أجرِ فاعله» — رواه مسلم</div>
+  </div></div>
 
   <section><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">فرص العطاء</span><h2>ساهم في أثرٍ يدوم</h2><p>اختر المشروع الذي تحب أن تدعمه، وتبرّع خلال ثوانٍ عبر Apple Pay أو مدى.</p></div>
