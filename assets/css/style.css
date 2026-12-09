@@ -451,3 +451,47 @@ section{padding:84px 0}
 .ayah q{display:block;quotes:none;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;color:var(--navy);line-height:1.7}
 .ayah small{display:block;color:var(--muted);margin-top:.4rem}
 .ayah .hadith{margin-top:1.1rem;color:var(--green-d);font-weight:600}
+
+/* ====== صفحة التبرع (صفحة واحدة + ملخص جانبي) ====== */
+.checkout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:2rem;align-items:start}
+.co-sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+.co-sec h3{display:flex;align-items:center;gap:.6rem;font-size:1.12rem;margin-bottom:1rem}
+.co-sec h3 small{font-size:.8rem;font-weight:400;margin-inline-start:.2rem}
+.co-sec .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.85rem;flex:none}
+.pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.pick{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:.15s}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick .cover{border-radius:14px}
+.pick .tick{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:var(--green-d);color:#fff;display:none;place-items:center;font-size:.8rem;font-weight:700}
+.pick:has(input:checked){outline-color:var(--green-d)}
+.pick:has(input:checked) .tick{display:grid}
+.pick:has(input:focus-visible){outline-color:var(--navy)}
+.co-sec .amounts{margin-top:0}
+.amounts button small{font-weight:400;font-size:.75em;opacity:.7}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;cursor:pointer;color:var(--ink)}
+.consent input,.field .consent input{width:18px;height:18px;flex:none;margin-top:.25rem;accent-color:var(--green-d)}
+.privacy{font-size:.8rem;color:var(--muted);margin-top:1rem}
+.field input.bad,.custom:has(input.bad){border-color:#c0392b}
+.hint.err{color:#c0392b}
+.co-side{position:sticky;top:96px}
+.sum-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.2rem;box-shadow:var(--shadow)}
+.sum-card .cover{border-radius:14px}
+.sum-rows{display:grid;grid-template-columns:auto 1fr;gap:.45rem .8rem;margin:1rem .2rem;font-size:.9rem}
+.sum-rows dt{color:var(--muted)}
+.sum-rows dd{text-align:left;font-weight:600;color:var(--navy)}
+.sum-total{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding:.9rem .2rem;margin-bottom:.6rem}
+.sum-total b{font-size:1.5rem;color:var(--green-d)}
+.co-err{background:#fdecea;color:#a93226;border-radius:10px;padding:.6rem .8rem;font-size:.85rem;margin-top:.6rem}
+.demo-note{font-size:.75rem;color:#7a5410;background:#fff6e5;border-radius:10px;padding:.5rem .7rem;margin-top:.6rem;text-align:center}
+@media(max-width:1000px){.checkout{grid-template-columns:1fr}.co-side{position:static}.pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.co-sec{padding:1.1rem}}
+.pick .cover{aspect-ratio:4/3}
+.pick .cover .sub{display:none}
+.pick .cover .txt{left:40cqw;bottom:9cqw}
+.pick .cover .ttl{font-size:max(13px,7.6cqw);line-height:1.3}
+.pick .cover .cat{font-size:max(10px,4.2cqw);top:7cqw;right:7cqw}
+.pick .cover .scene{width:62cqw}
+.co-bar{display:none}
+@media(max-width:1000px){.co-bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:.65rem 4%;align-items:center;justify-content:space-between;gap:1rem}
+ .co-bar small{display:block;color:var(--muted);font-size:.75rem}.co-bar b{color:var(--green-d);font-size:1.2rem}.co-bar .btn{flex:1;max-width:240px}
+ body:has(.co-bar){padding-bottom:72px}}

@@ -245,7 +245,7 @@ function thanksCard(o){
     hi='شكراً لك'; name=esc(o.donor||'فاعل خير');
     msg = o.type==='dead' ? `تقبّل الله صدقتك عن ${esc(o.on)} في ${P}، وجعلها نوراً له.` :
           o.type==='sick' ? `تقبّل الله صدقتك عن ${esc(o.on)} في ${P}، وكتب له الشفاء.` :
-          o.type==='gift' ? `أهديت ${esc(o.on)} صدقةً في ${P}، وسيصله إشعار بذلك.` :
+          o.type==='gift' ? `أهديت ${esc(o.on)} صدقةً في ${P}، تقبّل الله منكما.` :
           `بعطائك نمضي في ${P}، ويبقى أجره جارياً لك بإذن الله.`;
   }
   return `<div class="tcard"><div class="tc-in">
